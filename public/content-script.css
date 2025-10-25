@@ -1,0 +1,153 @@
+/* Garantir que o widget se ajuste ao conteúdo sem quebrar o layout */
+.custa-tempo-widget {
+  background: linear-gradient(135deg, #FF5B10, #FF7A40);
+  color: white;
+  padding: 8px 12px;
+  margin: 8px 0;
+  border-radius: 8px;
+  font-family: 'Amazon Ember', Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(255, 91, 16, 0.25);
+  border: none;
+  position: relative;
+  overflow: visible;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  max-width: 280px;
+  width: 100%;
+  z-index: 1000;
+  box-sizing: border-box;
+  display: block;
+  clear: both;
+}
+
+.custa-tempo-widget:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(255, 91, 16, 0.4);
+}
+
+.custa-tempo-widget::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.6s ease;
+}
+
+.custa-tempo-widget:hover::before {
+  left: 100%;
+}
+
+.custa-tempo-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.custa-tempo-icon {
+  font-size: 18px;
+}
+
+.custa-tempo-title {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.custa-tempo-time {
+  font-size: 13px;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  margin: 4px 0;
+  text-align: center;
+}
+
+.custa-tempo-time-breakdown {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 6px 0;
+  gap: 1px;
+  flex-wrap: nowrap;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.custa-tempo-time-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 30px;
+  flex: 1;
+  max-width: 60px;
+}
+
+.custa-tempo-time-number {
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.custa-tempo-time-label {
+  font-size: 7px;
+  opacity: 0.9;
+  text-transform: uppercase;
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.custa-tempo-divider {
+  width: 1px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.4);
+  margin: 0 1px;
+  flex-shrink: 0;
+}
+
+.custa-tempo-subtitle {
+  font-size: 10px;
+  opacity: 0.9;
+  text-align: center;
+  margin-top: 4px;
+}
+
+.custa-tempo-click-hint {
+  font-size: 11px;
+  opacity: 0.8;
+  text-align: center;
+  margin-top: 4px;
+  font-style: italic;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.custa-tempo-widget {
+  animation: slideIn 0.6s ease-out;
+}
+
+/* Estilo para quando não há ganho configurado */
+.custa-tempo-widget.no-wage {
+  background: linear-gradient(135deg, #6B7280, #9CA3AF);
+}
+
+.custa-tempo-widget.no-wage:hover {
+  background: linear-gradient(135deg, #FF5B10, #FF7A40);
+}
